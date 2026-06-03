@@ -23,6 +23,7 @@
 		A1027 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1028 /* HealthKitManager.swift */; };
 		A1029 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1030 /* NotificationManager.swift */; };
 		A1031 /* CelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1032 /* CelebrationView.swift */; };
+		A1090 /* EditRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1091 /* EditRecordView.swift */; };
 		A1033 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1034 /* Assets.xcassets */; };
 		A1035 /* DrinkingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1036 /* DrinkingWidget.swift */; };
 /* End PBXBuildFile section */
@@ -44,10 +45,12 @@
 		A1028 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		A1030 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		A1032 /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
+		A1091 /* EditRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditRecordView.swift; sourceTree = "<group>"; };
 		A1034 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1036 /* DrinkingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkingWidget.swift; sourceTree = "<group>"; };
 		A1040 /* Drinking.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Drinking.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1041 /* DrinkingWidget.appex */ = {isa = PBXFileReference; explicitFileType = "\"wrapper.app-extension\""; includeInIndex = 0; path = DrinkingWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1099 /* Drinking.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Drinking.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +90,7 @@
 				A1046 /* Helpers */,
 				A1047 /* Services */,
 				A1034 /* Assets.xcassets */,
+				A1099 /* Drinking.entitlements */,
 			);
 			path = Drinking;
 			sourceTree = "<group>";
@@ -119,6 +123,7 @@
 				A1014 /* WaterWaveView.swift */,
 				A1016 /* DrinkTypeSelectorView.swift */,
 				A1018 /* CustomInputView.swift */,
+				A1091 /* EditRecordView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -304,6 +309,7 @@
 				A1027 /* HealthKitManager.swift in Sources */,
 				A1029 /* NotificationManager.swift in Sources */,
 				A1031 /* CelebrationView.swift in Sources */,
+				A1090 /* EditRecordView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -442,6 +448,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Drinking/Drinking.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
@@ -476,6 +483,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Drinking/Drinking.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";

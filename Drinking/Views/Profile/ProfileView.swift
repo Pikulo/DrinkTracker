@@ -595,26 +595,30 @@ struct SectionHeader: View {
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     
+    static var appIcon: UIImage {
+        guard let icons = Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any],
+              let primaryIcon = icons["CFBundlePrimaryIcon"] as? [String: Any],
+              let iconFiles = primaryIcon["CFBundleIconFiles"] as? [String],
+              let lastIcon = iconFiles.last,
+              let image = UIImage(named: lastIcon)
+        else {
+            return UIImage()
+        }
+        return image
+    }
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
                 Spacer()
                 
                 VStack(spacing: 12) {
-                    ZStack {
-                        Circle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [.blue, .cyan],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .frame(width: 100, height: 100)
-                        
-                        Text("💧")
-                            .font(.system(size: 50))
-                    }
+                    Image(uiImage: Self.appIcon)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 100, height: 100)
+                        .clipShape(RoundedRectangle(cornerRadius: 22))
+                        .shadow(color: .black.opacity(0.1), radius: 8, y: 4)
                     
                     Text("喝水记录")
                         .font(.title)

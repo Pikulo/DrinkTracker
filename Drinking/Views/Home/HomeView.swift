@@ -15,6 +15,9 @@ struct HomeView: View {
     @State private var animateProgress = false
     @State private var waterWaveOffset: CGFloat = 0
     @State private var showAddCup = false
+    @State private var editingRecord: DrinkRecord?
+    @State private var showDeleteConfirm = false
+    @State private var recordToDelete: DrinkRecord?
     
     private var profile: UserProfile? { profiles.first }
     private var dailyGoal: Double { profile?.dailyGoal ?? 2000 }
@@ -315,10 +318,12 @@ struct HomeView: View {
                 }
             } else {
                 ForEach(todayRecords.prefix(5), id: \.id) { record in
-                    RecordRow(record: record) {
-                        modelContext.delete(record)
-                        try? modelContext.save()
-                    }
+                    RecordRow(record: record, onEdit: {
+                        editingRecord = record
+                    }, onDelete: {
+                        recordToDelete = record
+                        showDeleteConfirm = true
+                    })
                 }
                 
                 if todayRecords.count > 5 {
@@ -333,6 +338,24 @@ struct HomeView: View {
         .background(.ultraThinMaterial)
         .cornerRadius(20)
         .shadow(color: .black.opacity(0.03), radius: 8, y: 4)
+        .sheet(item: $editingRecord) { record in
+            EditRecordView(record: record) {
+                try? modelContext.save()
+            }
+        }
+        .alert("确认删除", isPresented: $showDeleteConfirm) {
+            Button("取消", role: .cancel) { }
+            Button("删除", role: .destructive) {
+                if let record = recordToDelete {
+                    modelContext.delete(record)
+                    try? modelContext.save()
+                }
+            }
+        } message: {
+            if let record = recordToDelete {
+                Text("确定要删除这条 \(record.drinkType.displayName) \(Int(record.amount))ml 的记录吗？")
+            }
+        }
     }
     
     // MARK: - Streak Section
@@ -456,6 +479,7 @@ struct CupButton: View {
 // MARK: - Record Row
 struct RecordRow: View {
     let record: DrinkRecord
+    let onEdit: () -> Void
     let onDelete: () -> Void
     
     private var timeString: String {
@@ -494,7 +518,23 @@ struct RecordRow: View {
         .padding(.horizontal, 12)
         .background(Color.gray.opacity(0.05))
         .cornerRadius(12)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            onEdit()
+        }
+        .contextMenu {
+            Button(action: onEdit) {
+                Label("编辑", systemImage: "pencil")
+            }
+            Button(role: .destructive, action: onDelete) {
+                Label("删除", systemImage: "trash")
+            }
+        }
         .swipeActions(edge: .trailing) {
+            Button(action: onEdit) {
+                Label("编辑", systemImage: "pencil")
+            }
+            .tint(.blue)
             Button(role: .destructive, action: onDelete) {
                 Label("删除", systemImage: "trash")
             }
